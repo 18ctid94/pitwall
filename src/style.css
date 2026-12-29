@@ -4,3 +4,45 @@
 @media(max-width:345px){main{padding-left:10px;padding-right:10px}.hero-meta{gap:10px}.race-row .track{display:none}.team-grid{grid-template-columns:1fr}.sprint{display:none}}
 .turn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px;margin:12px 0}.turn-grid button{font-size:12px;padding:8px 4px}
 .race-row .track path{stroke-width:1.6px}.circuit-card .track path{stroke-width:3px}
+
+/* PITWALL component system pilot: keep layout semantics, skin Mantine primitives. */
+:root{--surface:#1b2028;--line:#303741;--muted:#a8b1bc;background:#0d1117}
+body{background:#0d1117;color:#eef1f5}
+aside{background:#14191f}
+main{padding-top:32px;align-self:start}
+header{padding-bottom:18px}
+.page-title{margin:32px 0 24px}
+h1{font-weight:800;letter-spacing:-.05em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.hero{background:linear-gradient(115deg,#222b36,#171e27 63%);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:20px}
+.hero-info{padding:32px 28px}
+.hero h2{font-weight:850;letter-spacing:-.045em}
+.hero-meta{gap:24px}
+.hero-meta small{font-weight:700}
+.hero-track{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%)}
+.primary{height:44px;min-width:150px}
+.primary span{font-size:inherit}
+.header-controls{align-items:center}
+.season-select{width:98px}
+.season-select select{appearance:none;background:#242a32;border-color:var(--line);padding-right:30px}
+.lang{height:36px;padding:0 12px}
+.choice-tabs{margin-bottom:20px;max-width:100%;background:#202630}
+.choice-tabs label{white-space:nowrap}
+.panel .choice-tabs{margin-top:16px;margin-bottom:0}
+.search{padding:0;border:0;background:transparent}
+.search input{background:var(--surface);border-color:var(--line);padding-inline:14px}
+.race-row{padding:14px 10px;border-radius:8px}
+.race-row:hover{background:#252c35;filter:none}
+.sprint{padding:0 6px;flex-shrink:0;border:0}
+.team{min-height:44px}
+.team strong{overflow-wrap:anywhere}
+footer a{overflow-wrap:anywhere}
+@media(max-width:680px){main{padding-top:20px}.page-title{margin:24px 0 18px}.hero-info{padding:22px}.hero-meta{gap:18px}.hero-track{padding:0 20px 18px}.race-row{padding:13px 5px;gap:8px}.panel{border-radius:14px}.choice-tabs{display:flex;width:100%}.choice-tabs label{padding-inline:6px}.season-select{width:87px}.hero h2{font-size:30px}.header-controls{gap:6px}}
+@media(max-width:345px){.hero-meta{gap:10px}.sprint{display:none}.hero-info{padding:16px}.choice-tabs label{font-size:12px}}
+.primary,.lang{border-radius:10px}
+.primary .mantine-Button-inner{gap:10px}
+.primary .mantine-Button-section{margin-inline-start:8px}
+.lang{background:#242a32;border:1px solid var(--line);color:#eef1f5}
+.season-select select{border-radius:10px}
+.hero-meta strong,.round b,.rank-row b{font-variant-numeric:tabular-nums}
+@media(max-width:680px){.hero-info{padding:20px}.hero-track{padding:0 20px 12px}.hero-track .track{max-height:96px}.hero-meta{margin:15px 0}.hero h2{margin-top:8px}.hero{margin-bottom:16px}.home-grid{gap:0}}
