@@ -1,0 +1,76 @@
+"""Run against locally served dist: python -m http.server 8765 --directory dist."""
+import json, os
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+ROOT=Path(__file__).resolve().parents[1]
+checks=[]
+def check(name,condition=True):
+    assert condition,name
+    checks.append(name)
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None,args=['--no-sandbox','--disable-dev-shm-usage'])
+    page=browser.new_page(viewport={'width':1440,'height':900})
+    errors=[]; page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto('http://127.0.0.1:8765/#/home')
+    expect(page.get_by_role('heading',name='레이스 센터')).to_be_visible()
+    check('Home loaded from production build')
+    page.screenshot(path=str(ROOT.parent/'renewal-desktop.png'),full_page=True)
+    page.locator('a[href="#/calendar"]').first.click()
+    expect(page.locator('.race-row')).to_have_count(24)
+    page.locator('.race-row').first.click()
+    expect(page.get_by_role('heading',name='바레인 GP')).to_be_visible()
+    page.reload()
+    expect(page.get_by_role('heading',name='바레인 GP')).to_be_visible()
+    check('2027 calendar 24 events, race detail, hash refresh retained')
+    page.get_by_label('시즌').select_option('2026')
+    expect(page.locator('.race-row')).to_have_count(23)
+    page.locator('.race-row').first.click()
+    expect(page.get_by_role('heading',name='레이스 결과')).to_be_visible()
+    assert page.locator('.rank-row').count()>10
+    page.reload()
+    expect(page.get_by_role('heading',name='레이스 결과')).to_be_visible()
+    assert page.locator('.rank-row').count()>10
+    check('2026 calendar 23 events and actual race results; refresh retained')
+    page.locator('a[href="#/standings"]').first.click()
+    expect(page.locator('.rank-row')).to_have_count(25)
+    page.get_by_role('button',name='컨스트럭터').click()
+    expect(page.locator('.rank-row')).to_have_count(11)
+    check('2026 driver and constructor standings')
+    page.locator('a[href="#/settings"]').first.click()
+    page.get_by_role('button',name='Mercedes').first.click()
+    expect(page.locator('.team').filter(has_text='Mercedes').first).to_have_attribute('aria-pressed','true')
+    page.reload()
+    expect(page.locator('.team').filter(has_text='Mercedes').first).to_have_attribute('aria-pressed','true')
+    check('Mercedes following and theme persisted',page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()")=='#40d6c1')
+    page.get_by_role('button',name='English').click()
+    expect(page.get_by_role('heading',name='Personalization')).to_be_visible()
+    page.reload()
+    expect(page.get_by_role('heading',name='Personalization')).to_be_visible()
+    page.get_by_role('button',name='한국어').click()
+    check('Korean/English preference survives reload')
+    page.get_by_label('시즌').select_option('2027')
+    page.locator('a[href="#/circuits"]').first.click()
+    expect(page.locator('.circuit-card')).to_have_count(24)
+    page.get_by_placeholder('서킷 검색').fill('Bahrain')
+    expect(page.locator('.circuit-card')).to_have_count(1)
+    page.locator('.circuit-card').click()
+    page.get_by_role('button',name='T01',exact=True).click()
+    expect(page.locator('.circuit-detail svg circle')).to_have_count(1)
+    page.reload()
+    expect(page.locator('.circuit-detail')).to_be_visible()
+    check('Circuit search, detail and approximate Bahrain marker; refresh retained')
+    page.locator('a[href="#/home"]').first.click()
+    for width in [320,390,540,768,1440]:
+      page.set_viewport_size({'width':width,'height':844})
+      for href in ['home','calendar','standings','circuits','settings']:
+        page.locator(f'nav a[href="#/{href}"]').click()
+        page.wait_for_timeout(120)
+        check(f'{width}px {href} no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+    page.set_viewport_size({'width':390,'height':844})
+    page.locator('nav a[href="#/home"]').click()
+    page.screenshot(path=str(ROOT.parent/'renewal-mobile.png'),full_page=True)
+    check('No unhandled page errors',not errors)
+    browser.close()
+result={'checks':len(checks),'passed':len(checks),'results':checks}
+(ROOT/'docs/browser-qa.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result,indent=2))

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "baselineRevision": "580728b4122ffbc9ebae5ba32451fa1bdf83d049",
+  "externalRevision": "fda4a2f74728fa033c81ba8d3b628966a4a095d2",
+  "method": "500 equally spaced points; cyclic offset, direction, reflection and least-squares similarity fit; SVG sample nearest distance; not official landmark registration",
+  "pilots": [
+    {
+      "layoutId": "suzuka-2",
+      "externalId": "jp-1962",
+      "turns": 18,
+      "pitwallLength": 5807,
+      "bacingerLength": 5807,
+      "externalPoints": 172,
+      "referencePoints": 501,
+      "svgSampleMaxNearestError": 0.279,
+      "fit": {
+        "orderedRMSE": 1.07,
+        "normalizedRMSEPercent": 0.326,
+        "maxOrderedError": 2.112,
+        "symmetricNearestRMSE": 0.663,
+        "reflection": false,
+        "reversed": false,
+        "cyclicShift": 310,
+        "scale": 0.147338,
+        "referenceDiagonal": 328.475
+      },
+      "coordinateStatus": "unverified",
+      "officialSectorStatus": "unverified"
+    },
+    {
+      "layoutId": "bahrain-1",
+      "externalId": "bh-2002",
+      "turns": 15,
+      "pitwallLength": 5412,
+      "bacingerLength": 5412,
+      "externalPoints": 94,
+      "referencePoints": 501,
+      "svgSampleMaxNearestError": 0.296,
+      "fit": {
+        "orderedRMSE": 8.037,
+        "normalizedRMSEPercent": 2.751,
+        "maxOrderedError": 18.002,
+        "symmetricNearestRMSE": 4.623,
+        "reflection": false,
+        "reversed": true,
+        "cyclicShift": 439,
+        "scale": 0.204868,
+        "referenceDiagonal": 292.099
+      },
+      "coordinateStatus": "schematic_only",
+      "officialSectorStatus": "unverified"
+    },
+    {
+      "layoutId": "silverstone-8",
+      "externalId": "gb-1948",
+      "turns": 18,
+      "pitwallLength": 5891,
+      "bacingerLength": 5891,
+      "externalPoints": 135,
+      "referencePoints": 501,
+      "svgSampleMaxNearestError": 0.223,
+      "fit": {
+        "orderedRMSE": 0.362,
+        "normalizedRMSEPercent": 0.184,
+        "maxOrderedError": 0.947,
+        "symmetricNearestRMSE": 0.337,
+        "reflection": false,
+        "reversed": false,
+        "cyclicShift": 210,
+        "scale": 0.098116,
+        "referenceDiagonal": 196.551
+      },
+      "coordinateStatus": "unverified",
+      "officialSectorStatus": "unverified"
+    },
+    {
+      "layoutId": "madring-1",
+      "externalId": "es-2026",
+      "turns": 22,
+      "pitwallLength": 5416,
+      "bacingerLength": 5474,
+      "externalPoints": 116,
+      "referencePoints": 501,
+      "svgSampleMaxNearestError": 0.282,
+      "fit": {
+        "orderedRMSE": 2.597,
+        "normalizedRMSEPercent": 0.801,
+        "maxOrderedError": 6.792,
+        "symmetricNearestRMSE": 2.13,
+        "reflection": false,
+        "reversed": false,
+        "cyclicShift": 327,
+        "scale": 0.151103,
+        "referenceDiagonal": 324.351
+      },
+      "coordinateStatus": "unverified",
+      "officialSectorStatus": "unverified"
+    }
+  ]
+}
