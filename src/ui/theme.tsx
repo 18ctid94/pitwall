@@ -20,7 +20,7 @@ function blend(hex:string,target:number,amount:number) {
 export function makeTheme(pref:Preferences){
   const color=accent(pref);
   const shades=[.88,.72,.55,.38,.2,0].map(n=>blend(color,255,n)).concat([.12,.24,.36,.48].map(n=>blend(color,0,n))) as unknown as MantineColorsTuple;
-  return createTheme({fontFamily:'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',primaryColor:'team',primaryShade:{light:7,dark:5},colors:{team:shades,dark:['#e8ecf1','#c5cbd4','#a3aab4','#838d9a','#404854','#303741','#242a32','#1b2028','#14191f','#0d1117']},defaultRadius:'md',autoContrast:true,components:{Button:Button.extend({defaultProps:{radius:'md',size:'sm'}}),Paper:Paper.extend({defaultProps:{radius:'lg',withBorder:true}}),SegmentedControl:SegmentedControl.extend({defaultProps:{radius:'md',size:'sm'}})}});
+  return createTheme({fontFamily:'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',primaryColor:'team',primaryShade:{light:7,dark:5},colors:{team:shades,dark:['#e8ecf1','#c5cbd4','#a3aab4','#838d9a','#404854','#303741','#242a32','#1b2028','#14191f','#0d1117']},defaultRadius:3,autoContrast:true,components:{Button:Button.extend({defaultProps:{radius:3,size:'sm'}}),Paper:Paper.extend({defaultProps:{radius:2,withBorder:true}}),SegmentedControl:SegmentedControl.extend({defaultProps:{radius:3,size:'sm'}})}});
 }
 export function DesignProvider({pref,children}:{pref:Preferences;children:React.ReactNode}){
   const theme=React.useMemo(()=>makeTheme(pref),[pref.theme]);
