@@ -32,3 +32,14 @@ export function Panel({className='',children,...props}:React.ComponentPropsWitho
 export function ChoiceTabs<T extends string>({value,onChange,options,label}:{value:T;onChange:(value:T)=>void;options:{value:T;label:string}[];label:string}){
   return <SegmentedControl className="choice-tabs" aria-label={label} value={value} onChange={v=>onChange(v as T)} data={options} color="team"/>;
 }
+
+/** Shared section title, aligned actions and factual metric cells. */
+export function SectionHeader({title,action,meta}:{title:string;action?:React.ReactNode;meta?:React.ReactNode}){
+ return <div className="panel-title"><div className="section-heading"><h2>{title}</h2>{meta&&<small>{meta}</small>}</div>{action&&<div className="section-action">{action}</div>}</div>;
+}
+export function Metric({label,children}:{label:string;children:React.ReactNode}){
+ return <div className="metric"><small>{label}</small><strong>{children}</strong></div>;
+}
+export function EmptyState({children,detail}:{children:React.ReactNode;detail?:React.ReactNode}){
+ return <div className="empty"><strong>{children}</strong>{detail&&<small>{detail}</small>}</div>;
+}

@@ -10,7 +10,7 @@ scale = 4
 canvas = Image.new("RGB", (512 * scale, 512 * scale), "#111418")
 draw = ImageDraw.Draw(canvas)
 def poly(points, colour):
-    draw.polygon([(x * scale, y * scale) for x, y in points], fill=colour)
+    draw.polygon([(round((256 + (x - 256) * 1.14) * scale), round((256 + (y - 232) * 1.14) * scale)) for x, y in points], fill=colour)
 
 poly([(80, 350), (145, 115), (305, 115), (348, 157), (319, 251),
       (201, 251), (173, 350)], "#F4F6F8")
