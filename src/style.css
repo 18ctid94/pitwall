@@ -305,3 +305,5 @@ footer { line-height:1.7 }
  .hero-track .track path { stroke-width:2.8px }
  .home-secondary .favorites { flex-wrap:nowrap }
 }
+
+.preview-label { color:#f5b966; font-weight:800 }
